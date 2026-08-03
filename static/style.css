@@ -1,0 +1,136 @@
+* {
+  box-sizing: border-box;
+}
+
+body {
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  background: linear-gradient(135deg, #6366f1, #a855f7);
+  min-height: 100vh;
+  margin: 0;
+  display: flex;
+  justify-content: center;
+  padding: 48px 16px;
+}
+
+.container {
+  background: #fff;
+  border-radius: 16px;
+  padding: 32px;
+  width: 100%;
+  max-width: 480px;
+  box-shadow: 0 20px 40px rgba(0, 0, 0, 0.15);
+}
+
+h1 {
+  margin: 0 0 20px;
+  text-align: center;
+  color: #1f2937;
+}
+
+.add-form {
+  display: flex;
+  gap: 8px;
+  margin-bottom: 12px;
+}
+
+.add-form input {
+  flex: 1;
+  padding: 12px 14px;
+  border: 1px solid #d1d5db;
+  border-radius: 8px;
+  font-size: 15px;
+}
+
+.add-form button {
+  background: #6366f1;
+  color: #fff;
+  border: none;
+  padding: 12px 18px;
+  border-radius: 8px;
+  font-size: 15px;
+  cursor: pointer;
+  transition: background 0.15s;
+}
+
+.add-form button:hover {
+  background: #4f46e5;
+}
+
+.stats {
+  color: #6b7280;
+  font-size: 13px;
+  margin-bottom: 16px;
+  text-align: right;
+}
+
+.todo-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.todo-list li {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 12px;
+  border: 1px solid #eef0f4;
+  border-radius: 10px;
+  background: #f9fafb;
+}
+
+.todo-list li.empty {
+  justify-content: center;
+  color: #9ca3af;
+  font-style: italic;
+  border-style: dashed;
+}
+
+.toggle-form, .delete-form {
+  margin: 0;
+}
+
+.check {
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  border: 1px solid #c7c9d1;
+  background: #fff;
+  cursor: pointer;
+  font-size: 14px;
+  color: #22c55e;
+}
+
+.text {
+  flex: 1;
+  color: #1f2937;
+  word-break: break-word;
+}
+
+li.done .text {
+  text-decoration: line-through;
+  color: #9ca3af;
+}
+
+li.done .check {
+  background: #dcfce7;
+  border-color: #22c55e;
+}
+
+.delete {
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  border: 1px solid #fca5a5;
+  background: #fff;
+  color: #ef4444;
+  cursor: pointer;
+  font-size: 13px;
+}
+
+.delete:hover {
+  background: #fef2f2;
+}

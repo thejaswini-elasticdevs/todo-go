@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Go To-Do</title>
+  <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+  <div class="container">
+    <h1>📝 To-Do List</h1>
+
+    <form class="add-form" action="/add" method="POST">
+      <input type="text" name="text" placeholder="What needs doing?" autofocus required>
+      <button type="submit">Add</button>
+    </form>
+
+    <div class="stats">
+      {{.Remaining}} of {{.Total}} remaining
+    </div>
+
+    <ul class="todo-list">
+      {{range .Todos}}
+      <li class="{{if .Done}}done{{end}}">
+        <form class="toggle-form" action="/toggle" method="POST">
+          <input type="hidden" name="id" value="{{.ID}}">
+          <button type="submit" class="check">{{if .Done}}✔{{else}}○{{end}}</button>
+        </form>
+        <span class="text">{{.Text}}</span>
+        <form class="delete-form" action="/delete" method="POST">
+          <input type="hidden" name="id" value="{{.ID}}">
+          <button type="submit" class="delete">✕</button>
+        </form>
+      </li>
+      {{else}}
+      <li class="empty">No todos yet — add one above!</li>
+      {{end}}
+    </ul>
+  </div>
+</body>
+</html>
